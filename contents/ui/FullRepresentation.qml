@@ -13,15 +13,14 @@ PlasmaExtras.Representation {
     required property ProcessMonitor monitor
 
     // size of the popup, in grid units
-    readonly property real headerHeightUnits: 4
-    readonly property real rowHeightUnits: 2.6
-    readonly property real popupHeightUnits: headerHeightUnits + rowHeightUnits * monitor.processCount
+    readonly property real defaultWidthUnits:  41
+    readonly property real defaultHeightUnits: 26
 
-    Layout.minimumWidth: Kirigami.Units.gridUnit * 22
-    Layout.minimumHeight: Kirigami.Units.gridUnit * 12
-    Layout.preferredWidth: Kirigami.Units.gridUnit * 26
-    Layout.preferredHeight: Kirigami.Units.gridUnit * popupHeightUnits
-    collapseMarginsHint: true
+    Layout.minimumWidth:    Kirigami.Units.gridUnit * 22
+    Layout.minimumHeight:   Kirigami.Units.gridUnit * 12
+    Layout.preferredWidth:  Kirigami.Units.gridUnit * defaultWidthUnits
+    Layout.preferredHeight: Kirigami.Units.gridUnit * defaultHeightUnits
+    collapseMarginsHint:    true
 
     header: PlasmaExtras.PlasmoidHeading {
         contentItem: RowLayout {
