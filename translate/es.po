@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-10-29 12:40-0300\n"
+"POT-Creation-Date: 2026-10-29 12:48-0300\n"
 "PO-Revision-Date: 2026-10-19 11:30-0300\n"
 "Last-Translator: moxwel\n"
 "Language-Team: Spanish\n"
@@ -13,140 +13,140 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: contents/config/config.qml:6
+#: contents/config/config.qml
 msgid "General"
 msgstr "General"
 
-#: contents/ui/configGeneral.qml:43
+#: contents/ui/configGeneral.qml
 msgid "Choose icon"
 msgstr "Elegir icono"
 
-#: contents/ui/configGeneral.qml:62
+#: contents/ui/configGeneral.qml
 msgid "Reset to the default icon"
 msgstr "Restablecer el icono predeterminado"
 
-#: contents/ui/configGeneral.qml:75
+#: contents/ui/configGeneral.qml
 msgid "Icon:"
 msgstr "Icono:"
 
-#: contents/ui/configGeneral.qml:85
+#: contents/ui/configGeneral.qml
 msgid "Update interval:"
 msgstr "Intervalo de actualización:"
 
-#: contents/ui/configGeneral.qml:88
+#: contents/ui/configGeneral.qml
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 segundo"
 msgstr[1] "%1 segundos"
 
-#: contents/ui/configGeneral.qml:94
+#: contents/ui/configGeneral.qml
 msgid "Processes count:"
 msgstr "Cantidad de procesos:"
 
-#: contents/ui/configGeneral.qml:101
+#: contents/ui/configGeneral.qml
 msgid "Display:"
 msgstr "Mostrar:"
 
-#: contents/ui/configGeneral.qml:103
+#: contents/ui/configGeneral.qml
 msgid "Icon only"
 msgstr "Solo icono"
 
-#: contents/ui/configGeneral.qml:104
+#: contents/ui/configGeneral.qml
 msgid "Percentage only"
 msgstr "Solo porcentaje"
 
-#: contents/ui/configGeneral.qml:105
+#: contents/ui/configGeneral.qml
 msgid "Icon and percentage"
 msgstr "Icono y porcentaje"
 
-#: contents/ui/configGeneral.qml:106
+#: contents/ui/configGeneral.qml
 msgid "Text and percentage"
 msgstr "Texto y porcentaje"
 
-#: contents/ui/configGeneral.qml:111
+#: contents/ui/configGeneral.qml
 msgid "With \"Icon only\", the widget stops polling until opened."
 msgstr "Con \"Solo icono\", el widget deja de actualizarse hasta que se abre."
 
-#: contents/ui/configGeneral.qml:123
+#: contents/ui/configGeneral.qml
 msgid "Processes:"
 msgstr "Procesos:"
 
-#: contents/ui/configGeneral.qml:124
+#: contents/ui/configGeneral.qml
 msgid "Show system processes"
 msgstr "Mostrar procesos del sistema"
 
-#: contents/ui/configGeneral.qml:129
+#: contents/ui/configGeneral.qml
 msgid "Ask before stopping a process"
 msgstr "Preguntar antes de detener un proceso"
 
-#: contents/ui/FullRepresentation.qml:36
+#: contents/ui/FullRepresentation.qml
 msgid "Open System Monitor"
 msgstr "Abrir el Monitor del sistema"
 
-#: contents/ui/FullRepresentation.qml:46
+#: contents/ui/FullRepresentation.qml
 msgid "Resume list updates"
 msgstr "Reanudar la actualización de la lista"
 
-#: contents/ui/FullRepresentation.qml:46
+#: contents/ui/FullRepresentation.qml
 msgid "Pause list updates"
 msgstr "Pausar la actualización de la lista"
 
-#: contents/ui/FullRepresentation.qml:57
+#: contents/ui/FullRepresentation.qml
 msgid "Refresh now"
 msgstr "Actualizar ahora"
 
-#: contents/ui/FullRepresentation.qml:67
+#: contents/ui/FullRepresentation.qml
 msgid "Keep open"
 msgstr "Mantener abierto"
 
-#: contents/ui/FullRepresentation.qml:97
+#: contents/ui/FullRepresentation.qml
 msgid "No data"
 msgstr "Sin datos"
 
-#: contents/ui/FullRepresentation.qml:115
+#: contents/ui/FullRepresentation.qml
 msgid "Stop"
 msgstr "Detener"
 
-#: contents/ui/FullRepresentation.qml:120
+#: contents/ui/FullRepresentation.qml
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: contents/ui/main.qml:21
+#: contents/ui/main.qml
 msgid "CPU"
 msgstr "CPU"
 
-#: contents/ui/main.qml:21
+#: contents/ui/main.qml
 msgid "RAM"
 msgstr "RAM"
 
-#: contents/ui/main.qml:40
+#: contents/ui/main.qml
 msgid "Sys"
 msgstr "Sist"
 
-#: contents/ui/main.qml:40
+#: contents/ui/main.qml
 msgid "User"
 msgstr "Usuario"
 
-#: contents/ui/ProcessMonitor.qml:23
+#: contents/ui/ProcessMonitor.qml
 msgid "Waiting for the first sample..."
 msgstr "Esperando la primera muestra..."
 
-#: contents/ui/ProcessMonitor.qml:32
+#: contents/ui/ProcessMonitor.qml
 msgid "Stop '%1' (PID: %2)?"
 msgstr "¿Detener '%1' (PID: %2)?"
 
-#: contents/ui/ProcessMonitor.qml:73
+#: contents/ui/ProcessMonitor.qml
 msgid "top produced no parsable rows"
 msgstr "top no devolvió filas legibles"
 
-#: contents/ui/ProcessMonitor.qml:151
+#: contents/ui/ProcessMonitor.qml
 msgid "Could not stop the process"
 msgstr "No se pudo detener el proceso"
 
-#: contents/ui/ProcessMonitor.qml:152
+#: contents/ui/ProcessMonitor.qml
 msgid "The process ended or changed since the list was taken"
 msgstr "El proceso terminó o cambió desde que se tomó la lista"
 
-#: contents/ui/ProcessRow.qml:75
+#: contents/ui/ProcessRow.qml
 msgid "Stop '%1' (PID: %2)"
 msgstr "Detener '%1' (PID: %2)"
