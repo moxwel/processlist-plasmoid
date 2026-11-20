@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-11-20 16:50-0300\n"
+"POT-Creation-Date: 2026-11-20 22:41-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -145,22 +145,6 @@ msgid "Waiting for the first sample..."
 msgstr ""
 
 #: contents/ui/ProcessMonitor.qml
-msgid "Stop '%1' (PID: %2)?"
-msgstr ""
-
-#: contents/ui/ProcessMonitor.qml
-msgid "You are not allowed to stop this process"
-msgstr ""
-
-#: contents/ui/ProcessMonitor.qml
-msgid "The process ended or changed since the list was taken"
-msgstr ""
-
-#: contents/ui/ProcessMonitor.qml
-msgid "Could not stop the process"
-msgstr ""
-
-#: contents/ui/ProcessMonitor.qml
 msgid "No processes to show"
 msgstr ""
 
@@ -170,4 +154,20 @@ msgstr ""
 
 #: contents/ui/ProcessRow.qml
 msgid "Stop '%1' (PID: %2)"
+msgstr ""
+
+#: contents/ui/ProcessStopper.qml
+msgid "Stop '%1' (PID: %2)?"
+msgstr ""
+
+#: contents/ui/ProcessStopper.qml
+msgid "You are not allowed to stop this process"
+msgstr ""
+
+#: contents/ui/ProcessStopper.qml
+msgid "The process ended or changed since the list was taken"
+msgstr ""
+
+#: contents/ui/ProcessStopper.qml
+msgid "Could not stop the process"
 msgstr ""
