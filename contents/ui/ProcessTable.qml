@@ -43,7 +43,19 @@ Item {
         return processModel.data(processModel.index(row, column), role);
     }
 
-    function describeProcess(row, columns): var {
+    function readIconsByPid(): var {
+        const iconsByPid = {};
+        for (let row = 0; row < applicationModel.rowCount(); row++) {
+            const appIndex = applicationModel.index(row, 0);
+            const iconName = applicationModel.data(appIndex, Process.ProcessDataModel.Value);
+            if (!iconName) continue;
+            const pids = applicationModel.data(appIndex, Process.ProcessDataModel.PIDs) || [];
+            for (const pid of pids) iconsByPid[pid] = iconName;
+        }
+        return iconsByPid;
+    }
+
+    function describeProcess(row, columns, iconsByPid): var {
         const name       = readValue(row, columns.name, Process.ProcessDataModel.Value);
         const command    = (readValue(row, columns.command, Process.ProcessDataModel.Value) || "").trim();
         const sortValue  = readValue(row, columns[sortAttribute], Process.ProcessDataModel.Value) || 0;
@@ -51,11 +63,13 @@ Item {
         const usageText  = isPercentList ? sortValue.toFixed(1) + "%" : memoryText;
         const pid        = readValue(row, columns.pid, Process.ProcessDataModel.Value);
         const startTime  = readValue(row, columns.startTime, Process.ProcessDataModel.Value);
-        return { pid: pid, name: name, command: command || name, usageText: usageText, sortValue: sortValue, startTime: startTime };
+        const iconName   = iconsByPid[pid] || "";
+        return { pid: pid, name: name, command: command || name, iconName: iconName, usageText: usageText, sortValue: sortValue, startTime: startTime };
     }
 
     function readProcesses(): var {
         const columns = readColumns();
+        const iconsByPid = readIconsByPid();
         const listed = [];
         for (let row = 0; row < processModel.rowCount(); row++) {
             const isOwn = readValue(row, columns.username, Process.ProcessDataModel.Value) === currentUser.loginName;
@@ -64,7 +78,7 @@ Item {
             const isGpuClient = isGpuMode && readValue(row, columns.gpu_memory, Process.ProcessDataModel.Value) > 0;
             const isSkippedByGpu = isGpuMode && !isGpuClient;
             if (isSkippedByGpu) continue;
-            listed.push(describeProcess(row, columns));
+            listed.push(describeProcess(row, columns, iconsByPid));
         }
         listed.sort((first, second) => second.sortValue - first.sortValue);
         return listed.slice(0, processCount);
@@ -88,6 +102,12 @@ Item {
         enabled: processTable.isActive
         enabledAttributes: processTable.processAttributes
         onRowsInserted: processTable.filled()
+    }
+
+    Process.ApplicationDataModel {
+        id: applicationModel
+        enabled: processTable.isActive
+        enabledAttributes: ["iconName"]
     }
 
     Timer {

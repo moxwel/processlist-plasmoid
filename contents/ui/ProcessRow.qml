@@ -44,6 +44,12 @@ RowLayout {
         }
     }
 
+    Kirigami.Icon {
+        Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+        Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+        source: row.modelData.iconName
+    }
+
     ColumnLayout {
         Layout.fillWidth: true
         spacing: 0
