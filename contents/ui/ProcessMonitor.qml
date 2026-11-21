@@ -30,6 +30,38 @@ Item {
     readonly property alias hasPendingStop: stopper.hasPendingStop
     readonly property alias stopQuestion:   stopper.stopQuestion
 
+    Plasma5Support.DataSource {
+        id:        launcher
+        engine:    "executable"
+        onNewData: source => disconnectSource(source)
+    }
+
+    UsageSensors {
+        id:       usageSensors
+        mode:     monitor.mode
+        isActive: !monitor.isIdle
+        onAvailabilityChanged: monitor.sample()
+    }
+
+    ProcessTable {
+        id:       processTable
+        mode:     monitor.mode
+        isActive: monitor.isListNeeded
+        isShowingSystemProcesses: monitor.isShowingSystemProcesses
+        processCount: monitor.processCount
+        onFilled: {
+            const isWaiting = monitor.processes.length === 0;
+            if (isWaiting) monitor.sampleProcesses();
+        }
+        onIsGpuDataReadyChanged: monitor.sampleProcesses()
+    }
+
+    ProcessStopper {
+        id: stopper
+        processTable:      processTable
+        shouldConfirmStop: monitor.shouldConfirmStop
+    }
+
     function openSystemMonitor(): void {
         launcher.connectSource("plasma-systemmonitor >/dev/null 2>&1 &");
     }
@@ -76,43 +108,11 @@ Item {
         if (isListNeeded) sampleProcesses();
     }
 
-    UsageSensors {
-        id: usageSensors
-        mode: monitor.mode
-        isActive: !monitor.isIdle
-        onAvailabilityChanged: monitor.sample()
-    }
-
-    ProcessTable {
-        id: processTable
-        mode: monitor.mode
-        isActive: monitor.isListNeeded
-        isShowingSystemProcesses: monitor.isShowingSystemProcesses
-        processCount: monitor.processCount
-        onFilled: {
-            const isWaiting = monitor.processes.length === 0;
-            if (isWaiting) monitor.sampleProcesses();
-        }
-        onIsGpuDataReadyChanged: monitor.sampleProcesses()
-    }
-
-    ProcessStopper {
-        id: stopper
-        processTable: processTable
-        shouldConfirmStop: monitor.shouldConfirmStop
-    }
-
     Timer {
         interval: Math.max(2, monitor.intervalSec) * 1000
         running: !monitor.isIdle
         repeat: true
         triggeredOnStart: true
         onTriggered: monitor.sample()
-    }
-
-    Plasma5Support.DataSource {
-        id: launcher
-        engine: "executable"
-        onNewData: source => disconnectSource(source)
     }
 }

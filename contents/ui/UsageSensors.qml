@@ -27,6 +27,16 @@ Item {
 
     signal availabilityChanged()
 
+    Timer {
+        id:       sensorWait
+        interval: usageSensors.sensorWaitMs
+        running:  true
+        onTriggered: {
+            usageSensors.hasWaited = true;
+            usageSensors.availabilityChanged();
+        }
+    }
+
     Sensors.Sensor {
         id: usageSensor
         sensorId: usageSensors.sensorIds.usage
@@ -48,15 +58,5 @@ Item {
         id: totalSensor
         sensorId: usageSensors.sensorIds.total
         enabled: usageSensors.isActive
-    }
-
-    Timer {
-        id: sensorWait
-        interval: usageSensors.sensorWaitMs
-        running: true
-        onTriggered: {
-            usageSensors.hasWaited = true;
-            usageSensors.availabilityChanged();
-        }
     }
 }

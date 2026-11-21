@@ -14,20 +14,9 @@ Item {
     readonly property bool hasPendingStop: pendingStop !== null
     readonly property string stopQuestion: pendingStop ? i18n("Stop '%1' (PID: %2)?", pendingStop.name, pendingStop.pid) : ""
 
-    function requestStop(process): void {
-        stopError = "";
-        const stop = { pid: process.pid, name: process.name, startTime: process.startTime };
-        if (shouldConfirmStop) {
-            pendingStop = stop;
-            return;
-        }
-        stopProcess(stop);
-    }
-
-    function confirmStop(): void {
-        const stop = pendingStop;
-        pendingStop = null;
-        stopProcess(stop);
+    Process.ProcessController {
+        id:     processController
+        window: stopper.Window.window
     }
 
     function cancelStop(): void {
@@ -56,8 +45,19 @@ Item {
         if (hasFailed) stopError = describeStopFailure(result);
     }
 
-    Process.ProcessController {
-        id: processController
-        window: stopper.Window.window
+    function requestStop(process): void {
+        stopError  = "";
+        const stop = { pid: process.pid, name: process.name, startTime: process.startTime };
+        if (shouldConfirmStop) {
+            pendingStop = stop;
+            return;
+        }
+        stopProcess(stop);
+    }
+
+    function confirmStop(): void {
+        const stop  = pendingStop;
+        pendingStop = null;
+        stopProcess(stop);
     }
 }

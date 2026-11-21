@@ -26,6 +26,29 @@ Item {
 
     onIsActiveChanged: if (!isActive) isGpuDataReady = false
 
+    KCoreAddons.KUser {
+        id: currentUser
+    }
+
+    Process.ProcessDataModel {
+        id:      processModel
+        enabled: processTable.isActive
+        enabledAttributes: processTable.processAttributes
+        onRowsInserted:    processTable.filled()
+    }
+
+    Process.ApplicationDataModel {
+        id:      applicationModel
+        enabled: processTable.isActive
+        enabledAttributes: ["iconName"]
+    }
+
+    Timer {
+        interval:    processTable.gpuWarmupMs
+        running:     processTable.isActive && processTable.isGpuMode
+        onTriggered: processTable.isGpuDataReady = true
+    }
+
     function isFilled(): bool {
         return processModel.rowCount() > 0;
     }
@@ -91,28 +114,5 @@ Item {
             if (isSamePid) return readValue(row, columns.startTime, Process.ProcessDataModel.Value);
         }
         return null;
-    }
-
-    KCoreAddons.KUser {
-        id: currentUser
-    }
-
-    Process.ProcessDataModel {
-        id: processModel
-        enabled: processTable.isActive
-        enabledAttributes: processTable.processAttributes
-        onRowsInserted: processTable.filled()
-    }
-
-    Process.ApplicationDataModel {
-        id: applicationModel
-        enabled: processTable.isActive
-        enabledAttributes: ["iconName"]
-    }
-
-    Timer {
-        interval: processTable.gpuWarmupMs
-        running: processTable.isActive && processTable.isGpuMode
-        onTriggered: processTable.isGpuDataReady = true
     }
 }

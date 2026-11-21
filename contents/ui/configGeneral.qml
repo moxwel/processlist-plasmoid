@@ -43,7 +43,6 @@ KCM.SimpleKCM {
             implicitHeight: implicitWidth
 
             Accessible.name: i18n("Choose icon")
-            onClicked: iconDialog.open()
 
             Kirigami.Icon {
                 anchors.centerIn: parent
@@ -56,6 +55,8 @@ KCM.SimpleKCM {
                 id: iconDialog
                 onAccepted: picker.currentIcon = iconName
             }
+
+            onClicked: iconDialog.open()
         }
 
         QQC2.Button {
