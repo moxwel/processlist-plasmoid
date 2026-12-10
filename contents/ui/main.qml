@@ -17,7 +17,7 @@ PlasmoidItem {
 
     // widget mode, filled in by install.sh, CPU or RAM
     readonly property bool isCpu: "@MODE@" === "cpu"
-    readonly property string appIcon: Plasmoid.configuration.icon || (isCpu ? "cpu" : "memory")
+    readonly property string appIcon: Plasmoid.configuration.icon || "@ICON@"
     readonly property string resourceName: isCpu ? i18n("CPU") : i18n("RAM")
 
     // on desktop the list is always on screen; in a panel only while the popup is open
