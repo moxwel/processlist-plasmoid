@@ -36,8 +36,9 @@ PlasmoidItem {
     readonly property bool isShowingSystemProcesses: !isGpuMode && Plasmoid.configuration.showSystemProcesses // gpu and vram lists are always user
 
     // figures as text
-    readonly property string usageTextDecimal: processMonitor.usagePercent.toFixed(1) + "%"
-    readonly property string usageTextRounded: Math.round(processMonitor.usagePercent) + "%"
+    readonly property string missingUsageText: "--"
+    readonly property string usageTextDecimal: processMonitor.isUsageReady ? processMonitor.usagePercent.toFixed(1) + "%" : missingUsageText
+    readonly property string usageTextRounded: processMonitor.isUsageReady ? Math.round(processMonitor.usagePercent) + "%" : missingUsageText
     readonly property string intervalText: Plasmoid.configuration.interval + "s"
 
     // popup header

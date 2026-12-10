@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-11-20 22:00-0300\n"
+"POT-Creation-Date: 2026-12-10 17:05-0300\n"
 "PO-Revision-Date: 2026-10-28 10:43+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -148,12 +148,12 @@ msgid "Waiting for the first sample..."
 msgstr "Bezig met wachten op eerste gegevens..."
 
 #: contents/ui/ProcessMonitor.qml
-msgid "No processes to show"
-msgstr "Geen processen om te tonen"
+msgid "System Monitor is not sending data"
+msgstr "Systeemmonitor stuurt geen gegevens"
 
 #: contents/ui/ProcessMonitor.qml
-msgid "System Monitor reports no GPU"
-msgstr "Systeemmonitor meldt geen GPU"
+msgid "No processes to show"
+msgstr "Geen processen om te tonen"
 
 #: contents/ui/ProcessRow.qml
 msgid "Stop '%1' (PID: %2)"

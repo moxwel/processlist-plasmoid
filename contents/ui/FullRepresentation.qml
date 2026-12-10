@@ -100,7 +100,14 @@ PlasmaExtras.Representation {
 
     footer: ColumnLayout {
         spacing: 0
-        visible: fullRepresentation.monitor.hasPendingStop || fullRepresentation.monitor.hasStopError
+        visible: fullRepresentation.monitor.isUsageMissing || fullRepresentation.monitor.hasPendingStop || fullRepresentation.monitor.hasStopError
+
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            type: Kirigami.MessageType.Warning
+            text: fullRepresentation.monitor.missingDataText
+            visible: fullRepresentation.monitor.isUsageMissing
+        }
 
         Kirigami.InlineMessage {
             Layout.fillWidth: true

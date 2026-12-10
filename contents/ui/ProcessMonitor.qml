@@ -23,6 +23,10 @@ Item {
     readonly property bool hasMemoryFigures: usageSensors.hasMemoryFigures
     property string listMessage: i18n("Waiting for the first sample...")
 
+    readonly property bool   isUsageReady:    usageSensors.isReady
+    readonly property bool   isUsageMissing:  usageSensors.isMissing
+    readonly property string missingDataText: i18n("System Monitor is not sending data")
+
     // stopping a process
     readonly property alias stopError:      stopper.stopError
     readonly property alias hasStopError:   stopper.hasStopError
@@ -98,12 +102,6 @@ Item {
     }
 
     function sample(): void {
-        const isMissingGpu = isGpuMode && usageSensors.isMissing;
-        if (isMissingGpu) {
-            processes = [];
-            listMessage = i18n("System Monitor reports no GPU");
-            return;
-        }
         sampleUsage();
         if (isListNeeded) sampleProcesses();
     }

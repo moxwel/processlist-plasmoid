@@ -27,10 +27,12 @@ Item {
 
     signal availabilityChanged()
 
+    onIsActiveChanged: if (!isActive) hasWaited = false
+
     Timer {
         id:       sensorWait
         interval: usageSensors.sensorWaitMs
-        running:  true
+        running:  usageSensors.isActive
         onTriggered: {
             usageSensors.hasWaited = true;
             usageSensors.availabilityChanged();
