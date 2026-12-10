@@ -1,8 +1,6 @@
 # Process List Plasmoid
 
-A KDE Plasma 6 widget that shows CPU or RAM usage with a list of the processes using the most of it.
-
-It installs as two widgets built from the same code, **Process List (CPU)** and **Process List (RAM)**, so you can add either one or both.
+A KDE Plasma 6 widget that shows CPU, RAM, GPU or VRAM usage with a list of the processes using the most of it.
 
 > This is a learning project to help me learn more about KDE Plasma development, so I welcome any feedback or suggestions.
 
@@ -36,7 +34,7 @@ Or download [Process List - CPU](https://www.opendesktop.org/p/2379678) and [Pro
 
 Download the [latest release](https://github.com/moxwel/processlist-plasmoid/releases/latest).
 
-Install `processlist-cpu.plasmoid` and `processlist-ram.plasmoid` from *Add or Manage Widgets...* > *Get New* > *Install Widget From Local File...*.
+Install the `.plasmoid` files from *Add or Manage Widgets...* > *Get New* > *Install Widget From Local File...*.
 
 Restart plasmashell or log out and back in if it does not appear immediately.
 
@@ -46,11 +44,11 @@ Restart plasmashell or log out and back in if it does not appear immediately.
 ./install.sh
 ```
 
-Then right-click your panel > *Add or Manage Widgets...* > search for **Process List** and drag the CPU or RAM widget onto the panel or the desktop.
+Then right-click your panel > *Add or Manage Widgets...* > search for **Process List** and drag the widgets onto the panel or the desktop.
 
-Re-run `./install.sh` after editing any file; it rebuilds both widgets, upgrades them and reloads plasmashell in one step.
+Re-run `./install.sh` after editing any file; it rebuilds the widgets, upgrades them and reloads plasmashell in one step.
 
-To uninstall both widgets:
+To uninstall the widgets:
 
 ```sh
 ./install.sh remove
@@ -62,16 +60,16 @@ To uninstall both widgets:
 ./build.sh
 ```
 
-Writes `build/processlist-cpu.plasmoid` and `build/processlist-ram.plasmoid`. Install either from *Add or Manage Widgets...* > *Get New* > *Install Widget From Local File...*.
+Writes each widget into their respective folders. Install either from *Add or Manage Widgets...* > *Get New* > *Install Widget From Local File...*.
 
 > [!TIP]
 > Bump `Version` in `metadata.json` before each release, otherwise Plasma does not offer the update.
 
 ## Usage
 
-Click the widget to open the list. The header shows the total usage, the update interval and, for RAM, the memory in use. Its buttons open System Monitor, pause the list, refresh it right away and keep the popup open.
+Click the widget to open the list. The header shows the total resource usage, the update interval and the memory in use. It can open KDE System Monitor, pause the list, refresh, and keep the popup open.
 
-Each row shows the process name, its command (hover to read all of it), its PID and its usage. The stop button ends the process with `kill`, but only if it already existed when the list was taken, so a PID reused by a new process is spared.
+Each row shows the process name, its command (hover to read all of it), its PID and its usage. The stop button ends the process, but only if it already existed when the list was taken, so a PID reused by a new process is spared.
 
 In a panel the list only updates while the popup is open; the rest of the time the widget reads just the total usage. On the desktop the list is always on screen.
 
@@ -86,12 +84,24 @@ In a panel the list only updates while the popup is open; the rest of the time t
 
 ## Requirements
 
-- Plasma 6 (developed and tested against 6.7.5)
+- Plasma 6
 - `kpackagetool6` (ships with KDE Frameworks 6)
-- `top` from procps-ng, which the widget runs to read the process list
+- `ksystemstats` and `libksysguard` (ship with Plasma), which give the widget the same usage figures and process list that KDE System Monitor shows
+- for the GPU and VRAM widgets, a GPU that KDE System Monitor can read.
 - `gettext` to compile translations in `translate/` (`install.sh`, `build.sh`)
 - `zip` (`install.sh`, `build.sh`)
 - `plasma-systemmonitor` for the *Open System Monitor* button (optional)
+
+### Tested environment
+
+The widgets were developed and tested on this setup:
+
+- Fedora Linux 45 (KDE Plasma Desktop Edition), Wayland session
+- Plasma 6.8.3, with `ksystemstats` and `libksysguard` 6.8.3
+- KDE Frameworks 6.32 and Qt 6.11.2
+- Linux kernel 7.3.4
+- AMD Ryzen 7 9700X
+- AMD Radeon RX 7600 (Navi 33, 8 GB of VRAM) with `amdgpu` driver
 
 ## AI usage disclosure
 

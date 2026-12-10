@@ -47,9 +47,9 @@ User-facing text goes through `i18n()`, `i18nc()`, `i18np()` or `i18ncp()`, so P
 
 ## Build
 
-Install the [requirements](README.md#requirements) first. This project has no automated tests yet, so check your change by hand:
+Install the [requirements](README.md#requirements) first. The widgets to build, with their label and icon, are listed in `modes.conf`. This project has no automated tests, so check your change by hand:
 
-1. Build both widgets. The build also checks every translation with `msgfmt --check`:
+1. Build the widgets. The build also checks every translation with `msgfmt --check`, and stops if a `@PLACEHOLDER@` is left unfilled:
    ```bash
    ./build.sh
    ```

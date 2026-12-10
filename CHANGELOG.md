@@ -1,3 +1,15 @@
+# v1.1.0
+
+- Usage %, process list, and stop requests are now obtained and executed with the native KDE API (`ksystemstats` and `libksysguard`) instead of `top` and `/proc`.
+
+- **NEW Process List (GPU)**: GPU usage in the panel, and a list of your processes sorted by how busy each one keeps the GPU.
+
+- **NEW Process List (VRAM)**: VRAM usage in the panel, and a list of your processes sorted by the VRAM each one holds.
+
+- Add application icon in the process list when possible.
+
+- Fix: when System Monitor is not sending data, the widget says so instead of waiting forever.
+
 # v1.0.2
 
 - Dutch translation. (thanks @Vistaus)

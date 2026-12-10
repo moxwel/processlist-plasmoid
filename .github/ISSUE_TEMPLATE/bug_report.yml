@@ -10,19 +10,33 @@ body:
       placeholder: "1.0.0"
     validations:
       required: true
-  - type: input
-    id: plasma-version
+  - type: dropdown
+    id: widget
     attributes:
-      label: Plasma version
-      description: Run `plasmashell --version`.
-      placeholder: "6.8.2"
+      label: Widget
+      description: The widgets that fail.
+      multiple: true
+      options:
+        - CPU
+        - RAM
+        - GPU
+        - VRAM
+    validations:
+      required: true
+  - type: textarea
+    id: system-info
+    attributes:
+      label: System information
+      description: Output of `kinfo`. It lists the Plasma, Frameworks, Qt and kernel versions and the distribution.
+      render: text
     validations:
       required: true
   - type: input
-    id: distribution
+    id: gpu
     attributes:
-      label: Distribution
-      placeholder: "Fedora 44"
+      label: GPU and driver
+      description: Only for the GPU and VRAM widgets.
+      placeholder: "AMD Radeon RX 7600, amdgpu"
   - type: textarea
     id: what-happened
     attributes:
@@ -44,8 +58,14 @@ body:
         1. Add the widget to the panel
         2. ...
   - type: textarea
+    id: sensors
+    attributes:
+      label: Sensor values
+      description: Output of `kstatsviewer cpu/all/usage memory/physical/usedPercent gpu/all/usage`. It should print one number for each sensor.
+      render: shell
+  - type: textarea
     id: logs
     attributes:
       label: Logs
-      description: Output of `journalctl --user -b | grep -i plasmashell`, trimmed to the relevant lines.
+      description: Output of `journalctl --user -b | grep cl.moxwel.processlist`, trimmed to the relevant lines.
       render: shell
