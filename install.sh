@@ -1,10 +1,10 @@
 #!/bin/sh
-# Install, upgrade or remove the two Process List widgets (CPU and RAM), then reload plasmashell. Installing
+# Install, upgrade or remove the Process List widgets, then reload plasmashell. Installing
 # runs build.sh first and installs the package folders it writes to build/.
 #
 # Usage:
-#   ./install.sh           install both widgets, or upgrade them if they are already installed
-#   ./install.sh remove    uninstall both widgets
+#   ./install.sh           install all widgets, or upgrade them if they are already installed
+#   ./install.sh remove    uninstall all widgets
 #
 # Needs kpackagetool6, zip and msgfmt from gettext.
 
@@ -39,9 +39,14 @@ ID_TEMPLATE=$(sed -n 's/.*"Id": *"\([^"]*\)".*/\1/p' metadata.json)
 [ -n "$ID_TEMPLATE" ] || fail "no \"Id\" found in metadata.json"
 log "  id template: $ID_TEMPLATE"
 
-MODES="cpu ram"
-MODE_COUNT=$(echo "$MODES" | wc -w)
+MODES_FILE=modes.conf
+log "Reading $MODES_FILE..."
+[ -f "$MODES_FILE" ] || fail "$MODES_FILE not found"
+MODES=$(grep -v -e '^#' -e '^[[:space:]]*$' "$MODES_FILE" | awk '{ print $1 }')
+[ -n "$MODES" ] || fail "no modes found in $MODES_FILE"
+MODE_COUNT=$(echo "$MODES" | wc -l)
 MODE_INDEX=0
+log "  modes: $(echo $MODES)"
 
 for mode in $MODES; do
     MODE_INDEX=$((MODE_INDEX + 1))

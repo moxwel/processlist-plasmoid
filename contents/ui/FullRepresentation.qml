@@ -1,3 +1,5 @@
+// reads data from main and ProcessMonitor. displays the full process list popup ui. header, buttons, warnings, rows...
+
 import QtQuick
 import QtQuick.Layouts
 
@@ -13,15 +15,14 @@ PlasmaExtras.Representation {
     required property ProcessMonitor monitor
 
     // size of the popup, in grid units
-    readonly property real headerHeightUnits: 4
-    readonly property real rowHeightUnits: 2.6
-    readonly property real popupHeightUnits: headerHeightUnits + rowHeightUnits * monitor.processCount
+    readonly property real defaultWidthUnits:  41
+    readonly property real defaultHeightUnits: 26
 
-    Layout.minimumWidth: Kirigami.Units.gridUnit * 22
-    Layout.minimumHeight: Kirigami.Units.gridUnit * 12
-    Layout.preferredWidth: Kirigami.Units.gridUnit * 26
-    Layout.preferredHeight: Kirigami.Units.gridUnit * popupHeightUnits
-    collapseMarginsHint: true
+    Layout.minimumWidth:    Kirigami.Units.gridUnit * 22
+    Layout.minimumHeight:   Kirigami.Units.gridUnit * 12
+    Layout.preferredWidth:  Kirigami.Units.gridUnit * defaultWidthUnits
+    Layout.preferredHeight: Kirigami.Units.gridUnit * defaultHeightUnits
+    collapseMarginsHint:    true
 
     header: PlasmaExtras.PlasmoidHeading {
         contentItem: RowLayout {
@@ -39,7 +40,7 @@ PlasmaExtras.Representation {
                 onClicked: fullRepresentation.monitor.openSystemMonitor()
             }
             PlasmaComponents.ToolButton {
-                icon.name: "media-playback-pause"
+                icon.name: checked ? "media-playback-start" : "media-playback-pause"
                 checkable: true
                 checked: fullRepresentation.plasmoidItem.isPaused
                 display: PlasmaComponents.AbstractButton.IconOnly
@@ -57,8 +58,7 @@ PlasmaExtras.Representation {
                 text: i18n("Refresh now")
                 PlasmaComponents.ToolTip.text: text
                 PlasmaComponents.ToolTip.visible: hovered
-                enabled: !fullRepresentation.monitor.isBusy
-                onClicked: fullRepresentation.monitor.refresh()
+                onClicked: fullRepresentation.monitor.sample()
             }
             PlasmaComponents.ToolButton {
                 icon.name: "window-pin"
@@ -95,14 +95,21 @@ PlasmaExtras.Representation {
                 width: parent.width - Kirigami.Units.gridUnit * 4
                 visible: list.count === 0
                 text: i18n("No data")
-                explanation: fullRepresentation.monitor.lastError
+                explanation: fullRepresentation.monitor.listMessage
             }
         }
     }
 
     footer: ColumnLayout {
         spacing: 0
-        visible: fullRepresentation.monitor.hasPendingStop || fullRepresentation.monitor.hasStopError
+        visible: fullRepresentation.monitor.isUsageMissing || fullRepresentation.monitor.hasPendingStop || fullRepresentation.monitor.hasStopError
+
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            type: Kirigami.MessageType.Warning
+            text: fullRepresentation.monitor.missingDataText
+            visible: fullRepresentation.monitor.isUsageMissing
+        }
 
         Kirigami.InlineMessage {
             Layout.fillWidth: true

@@ -1,3 +1,5 @@
+// panel view. displays icon and usage percent from main.qml. toggles popup on click or activation key
+
 import QtQuick
 import QtQuick.Layouts
 

@@ -1,3 +1,5 @@
+// settings page
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -27,6 +29,8 @@ KCM.SimpleKCM {
     readonly property int maxProcessCount: 10
     readonly property real hintOpacity: 0.7
 
+    readonly property bool isGpuMode: "@MODE@" === "gpu" || "@MODE@" === "vram"
+
     component IconPicker: RowLayout {
         id: picker
 
@@ -41,7 +45,6 @@ KCM.SimpleKCM {
             implicitHeight: implicitWidth
 
             Accessible.name: i18n("Choose icon")
-            onClicked: iconDialog.open()
 
             Kirigami.Icon {
                 anchors.centerIn: parent
@@ -54,6 +57,8 @@ KCM.SimpleKCM {
                 id: iconDialog
                 onAccepted: picker.currentIcon = iconName
             }
+
+            onClicked: iconDialog.open()
         }
 
         QQC2.Button {
@@ -83,7 +88,7 @@ KCM.SimpleKCM {
         QQC2.SpinBox {
             id: intervalSpinBox
             Kirigami.FormData.label: i18n("Update interval:")
-            from: 1
+            from: 2
             to: root.maxIntervalSec
             textFromValue: value => i18np("%1 second", "%1 seconds", value)
             valueFromText: text => parseInt(text) || from
@@ -122,10 +127,12 @@ KCM.SimpleKCM {
             id: showSystemProcessesCheckBox
             Kirigami.FormData.label: i18n("Processes:")
             text: i18n("Show system processes")
+            visible: !root.isGpuMode
         }
 
         QQC2.CheckBox {
             id: confirmStopCheckBox
+            Kirigami.FormData.label: root.isGpuMode ? i18n("Processes:") : ""
             text: i18n("Ask before stopping a process")
         }
     }

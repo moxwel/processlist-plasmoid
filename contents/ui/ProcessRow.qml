@@ -1,3 +1,5 @@
+// one row of the process list in FullRepresentation. displays process icon, details, and stop button
+
 import QtQuick
 import QtQuick.Layouts
 
@@ -15,33 +17,19 @@ RowLayout {
     readonly property real tooltipWidthUnits: 30
     readonly property int tooltipDelayMs: 250
 
+    readonly property string systemMark:  "*"
+    readonly property string systemTag:   "[SYS]"
+    readonly property string nameText:    modelData.isSystem ? systemMark + " " + modelData.name : modelData.name
+    readonly property string tooltipText: modelData.isSystem ? systemTag + " " + modelData.command : modelData.command
+
     spacing: Kirigami.Units.smallSpacing
 
     HoverHandler { id: rowHover }
 
-    PlasmaComponents.ToolTip {
-        id: commandTip
-        text: row.modelData.command
-        delay: row.tooltipDelayMs
-        visible: rowHover.hovered && !stopButton.hovered
-
-        contentItem: Item {
-            implicitWidth: Math.min(tipLabel.maxWidth, tipLabel.contentWidth)
-            implicitHeight: tipLabel.implicitHeight
-
-            PlasmaComponents.Label {
-                id: tipLabel
-                readonly property real maxWidth: Kirigami.Units.gridUnit * row.tooltipWidthUnits
-                text: commandTip.text
-                wrapMode: Text.Wrap
-                Kirigami.Theme.colorSet: Kirigami.Theme.Tooltip
-                Kirigami.Theme.inherit: false
-                onLineLaidOut: line => {
-                    const isTooWide = line.implicitWidth > maxWidth;
-                    if (isTooWide) line.width = maxWidth;
-                }
-            }
-        }
+    Kirigami.Icon {
+        Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
+        Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
+        source: row.modelData.iconName
     }
 
     ColumnLayout {
@@ -49,7 +37,7 @@ RowLayout {
         spacing: 0
         PlasmaComponents.Label {
             Layout.fillWidth: true
-            text: row.modelData.name
+            text: row.nameText
             elide: Text.ElideRight
         }
         PlasmaComponents.Label {
@@ -76,5 +64,30 @@ RowLayout {
         PlasmaComponents.ToolTip.text: text
         PlasmaComponents.ToolTip.visible: hovered
         onClicked: row.monitor.requestStop(row.modelData)
+    }
+
+    PlasmaComponents.ToolTip {
+        id:      commandTip
+        text:    row.tooltipText
+        delay:   row.tooltipDelayMs
+        visible: rowHover.hovered && !stopButton.hovered
+
+        contentItem: Item {
+            implicitWidth:  Math.min(tipLabel.maxWidth, tipLabel.contentWidth)
+            implicitHeight: tipLabel.implicitHeight
+
+            PlasmaComponents.Label {
+                id: tipLabel
+                readonly property real maxWidth: Kirigami.Units.gridUnit * row.tooltipWidthUnits
+                text:     commandTip.text
+                wrapMode: Text.Wrap
+                Kirigami.Theme.colorSet: Kirigami.Theme.Tooltip
+                Kirigami.Theme.inherit:  false
+                onLineLaidOut: line => {
+                    const isTooWide = line.implicitWidth > maxWidth;
+                    if (isTooWide) line.width = maxWidth;
+                }
+            }
+        }
     }
 }

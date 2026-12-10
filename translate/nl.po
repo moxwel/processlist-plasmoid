@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-10-29 12:40-0300\n"
+"POT-Creation-Date: 2026-12-10 17:30-0300\n"
 "PO-Revision-Date: 2026-10-28 10:43+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -19,140 +19,151 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: contents/config/config.qml:6
+#: contents/config/config.qml
 msgid "General"
 msgstr "Algemeen"
 
-#: contents/ui/configGeneral.qml:43
+#: contents/ui/configGeneral.qml
 msgid "Choose icon"
 msgstr "Pictogram kiezen"
 
-#: contents/ui/configGeneral.qml:62
+#: contents/ui/configGeneral.qml
 msgid "Reset to the default icon"
 msgstr "Standaardpictogram herstellen"
 
-#: contents/ui/configGeneral.qml:75
+#: contents/ui/configGeneral.qml
 msgid "Icon:"
 msgstr "Pictogram:"
 
-#: contents/ui/configGeneral.qml:85
+#: contents/ui/configGeneral.qml
 msgid "Update interval:"
 msgstr "Bijwerkinterval:"
 
-#: contents/ui/configGeneral.qml:88
+#: contents/ui/configGeneral.qml
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 seconde"
 msgstr[1] "%1 seconden"
 
-#: contents/ui/configGeneral.qml:94
+#: contents/ui/configGeneral.qml
 msgid "Processes count:"
 msgstr "Aantal processen:"
 
-#: contents/ui/configGeneral.qml:101
+#: contents/ui/configGeneral.qml
 msgid "Display:"
 msgstr "Weergave:"
 
-#: contents/ui/configGeneral.qml:103
+#: contents/ui/configGeneral.qml
 msgid "Icon only"
 msgstr "Alleen pictogram"
 
-#: contents/ui/configGeneral.qml:104
+#: contents/ui/configGeneral.qml
 msgid "Percentage only"
 msgstr "Alleen percentage"
 
-#: contents/ui/configGeneral.qml:105
+#: contents/ui/configGeneral.qml
 msgid "Icon and percentage"
 msgstr "Pictogram en percentage"
 
-#: contents/ui/configGeneral.qml:106
+#: contents/ui/configGeneral.qml
 msgid "Text and percentage"
 msgstr "Tekst en percentage"
 
-#: contents/ui/configGeneral.qml:111
+#: contents/ui/configGeneral.qml
 msgid "With \"Icon only\", the widget stops polling until opened."
-msgstr "Als alleen het pictogram wordt getoond, wordt de widget pas na het openen bijgewerkt."
+msgstr ""
+"Als alleen het pictogram wordt getoond, wordt de widget pas na het openen "
+"bijgewerkt."
 
-#: contents/ui/configGeneral.qml:123
+#: contents/ui/configGeneral.qml
 msgid "Processes:"
 msgstr "Processen:"
 
-#: contents/ui/configGeneral.qml:124
+#: contents/ui/configGeneral.qml
 msgid "Show system processes"
 msgstr "Systeemprocessen tonen"
 
-#: contents/ui/configGeneral.qml:129
+#: contents/ui/configGeneral.qml
 msgid "Ask before stopping a process"
 msgstr "Vragen alvorens een proces af te breken"
 
-#: contents/ui/FullRepresentation.qml:36
+#: contents/ui/FullRepresentation.qml
 msgid "Open System Monitor"
 msgstr "Systeemmonitor openen"
 
-#: contents/ui/FullRepresentation.qml:46
+#: contents/ui/FullRepresentation.qml
 msgid "Resume list updates"
 msgstr "Bijwerken hervatten"
 
-#: contents/ui/FullRepresentation.qml:46
+#: contents/ui/FullRepresentation.qml
 msgid "Pause list updates"
 msgstr "Bijwerken pauzeren"
 
-#: contents/ui/FullRepresentation.qml:57
+#: contents/ui/FullRepresentation.qml
 msgid "Refresh now"
 msgstr "Nu vernieuwen"
 
-#: contents/ui/FullRepresentation.qml:67
+#: contents/ui/FullRepresentation.qml
 msgid "Keep open"
 msgstr "Openhouden"
 
-#: contents/ui/FullRepresentation.qml:97
+#: contents/ui/FullRepresentation.qml
 msgid "No data"
 msgstr "Geen gegevens"
 
-#: contents/ui/FullRepresentation.qml:115
+#: contents/ui/FullRepresentation.qml
 msgid "Stop"
 msgstr "Afbreken"
 
-#: contents/ui/FullRepresentation.qml:120
+#: contents/ui/FullRepresentation.qml
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: contents/ui/main.qml:21
+#: contents/ui/main.qml
 msgid "CPU"
 msgstr "CPU"
 
-#: contents/ui/main.qml:21
+#: contents/ui/main.qml
 msgid "RAM"
 msgstr "RAM"
 
-#: contents/ui/main.qml:40
-msgid "Sys"
-msgstr "Sys"
+#: contents/ui/main.qml
+msgid "GPU"
+msgstr "GPU"
 
-#: contents/ui/main.qml:40
-msgid "User"
-msgstr "Gebruiker"
+#: contents/ui/main.qml
+msgid "VRAM"
+msgstr "VRAM"
 
-#: contents/ui/ProcessMonitor.qml:23
+#: contents/ui/ProcessMonitor.qml
 msgid "Waiting for the first sample..."
 msgstr "Bezig met wachten op eerste gegevens..."
 
-#: contents/ui/ProcessMonitor.qml:32
+#: contents/ui/ProcessMonitor.qml
+msgid "System Monitor is not sending data"
+msgstr "Systeemmonitor stuurt geen gegevens"
+
+#: contents/ui/ProcessMonitor.qml
+msgid "No processes to show"
+msgstr "Geen processen om te tonen"
+
+#: contents/ui/ProcessRow.qml
+msgid "Stop '%1' (PID: %2)"
+msgstr "'%1' (PID: %2) afbreken"
+
+#: contents/ui/ProcessStopper.qml
 msgid "Stop '%1' (PID: %2)?"
 msgstr "Weet je zeker dat je '%1' (PID: %2) wilt afbreken?"
 
-#: contents/ui/ProcessMonitor.qml:73
-msgid "top produced no parsable rows"
-msgstr "top heeft geen bruikbare rijen aangeleverd"
+#: contents/ui/ProcessStopper.qml
+msgid "You are not allowed to stop this process"
+msgstr "Je hebt geen toestemming om dit proces af te breken"
 
-#: contents/ui/ProcessMonitor.qml:151
+#: contents/ui/ProcessStopper.qml
+msgid "The process ended or changed since the list was taken"
+msgstr ""
+"Het proces is sinds het samenstellen van de lijst al afgebroken of gewijzigd"
+
+#: contents/ui/ProcessStopper.qml
 msgid "Could not stop the process"
 msgstr "Het proces kan niet worden afgebroken"
-
-#: contents/ui/ProcessMonitor.qml:152
-msgid "The process ended or changed since the list was taken"
-msgstr "Het proces is sinds het samenstellen van de lijst al afgebroken of gewijzigd"
-
-#: contents/ui/ProcessRow.qml:75
-msgid "Stop '%1' (PID: %2)"
-msgstr "'%1' (PID: %2) afbreken"
