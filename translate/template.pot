@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-10-29 12:48-0300\n"
+"POT-Creation-Date: 2026-12-10 17:29-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -141,7 +141,11 @@ msgid "Stop '%1' (PID: %2)?"
 msgstr ""
 
 #: contents/ui/ProcessMonitor.qml
-msgid "top produced no parsable rows"
+msgid "You are not allowed to stop this process"
+msgstr ""
+
+#: contents/ui/ProcessMonitor.qml
+msgid "The process ended or changed since the list was taken"
 msgstr ""
 
 #: contents/ui/ProcessMonitor.qml
@@ -149,7 +153,7 @@ msgid "Could not stop the process"
 msgstr ""
 
 #: contents/ui/ProcessMonitor.qml
-msgid "The process ended or changed since the list was taken"
+msgid "No processes to show"
 msgstr ""
 
 #: contents/ui/ProcessRow.qml

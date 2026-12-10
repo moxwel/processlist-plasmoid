@@ -56,8 +56,7 @@ PlasmaExtras.Representation {
                 text: i18n("Refresh now")
                 PlasmaComponents.ToolTip.text: text
                 PlasmaComponents.ToolTip.visible: hovered
-                enabled: !fullRepresentation.monitor.isBusy
-                onClicked: fullRepresentation.monitor.refresh()
+                onClicked: fullRepresentation.monitor.sample()
             }
             PlasmaComponents.ToolButton {
                 icon.name: "window-pin"
@@ -94,7 +93,7 @@ PlasmaExtras.Representation {
                 width: parent.width - Kirigami.Units.gridUnit * 4
                 visible: list.count === 0
                 text: i18n("No data")
-                explanation: fullRepresentation.monitor.lastError
+                explanation: fullRepresentation.monitor.listMessage
             }
         }
     }

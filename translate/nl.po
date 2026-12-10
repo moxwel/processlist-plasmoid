@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-10-29 12:48-0300\n"
+"POT-Creation-Date: 2026-12-10 17:29-0300\n"
 "PO-Revision-Date: 2026-10-28 10:43+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -144,17 +144,21 @@ msgid "Stop '%1' (PID: %2)?"
 msgstr "Weet je zeker dat je '%1' (PID: %2) wilt afbreken?"
 
 #: contents/ui/ProcessMonitor.qml
-msgid "top produced no parsable rows"
-msgstr "top heeft geen bruikbare rijen aangeleverd"
+msgid "You are not allowed to stop this process"
+msgstr "Je hebt geen toestemming om dit proces af te breken"
+
+#: contents/ui/ProcessMonitor.qml
+msgid "The process ended or changed since the list was taken"
+msgstr ""
+"Het proces is sinds het samenstellen van de lijst al afgebroken of gewijzigd"
 
 #: contents/ui/ProcessMonitor.qml
 msgid "Could not stop the process"
 msgstr "Het proces kan niet worden afgebroken"
 
 #: contents/ui/ProcessMonitor.qml
-msgid "The process ended or changed since the list was taken"
-msgstr ""
-"Het proces is sinds het samenstellen van de lijst al afgebroken of gewijzigd"
+msgid "No processes to show"
+msgstr "Geen processen om te tonen"
 
 #: contents/ui/ProcessRow.qml
 msgid "Stop '%1' (PID: %2)"

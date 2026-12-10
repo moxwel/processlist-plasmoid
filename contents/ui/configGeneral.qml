@@ -83,7 +83,7 @@ KCM.SimpleKCM {
         QQC2.SpinBox {
             id: intervalSpinBox
             Kirigami.FormData.label: i18n("Update interval:")
-            from: 1
+            from: 2
             to: root.maxIntervalSec
             textFromValue: value => i18np("%1 second", "%1 seconds", value)
             valueFromText: text => parseInt(text) || from

@@ -6,7 +6,7 @@
         <entry name="interval" type="Int">
             <label>Seconds between samples.</label>
             <default>3</default>
-            <min>1</min>
+            <min>2</min>
         </entry>
 
         <entry name="icon" type="String">

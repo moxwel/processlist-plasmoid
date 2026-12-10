@@ -15,10 +15,13 @@ PlasmoidItem {
     // state of the list
     property bool isPaused: false
 
-    // widget mode, filled in by install.sh, CPU or RAM
-    readonly property bool isCpu: "@MODE@" === "cpu"
-    readonly property string appIcon: Plasmoid.configuration.icon || "@ICON@"
-    readonly property string resourceName: isCpu ? i18n("CPU") : i18n("RAM")
+    // widget mode
+    readonly property string mode:             "@MODE@"
+    readonly property bool   hasMemoryFigures: processMonitor.hasMemoryFigures
+
+    readonly property var    resourceNames: ({ cpu: i18n("CPU"), ram: i18n("RAM") })
+    readonly property string appIcon:       Plasmoid.configuration.icon || "@ICON@"
+    readonly property string resourceName:  resourceNames[mode]
 
     // on desktop the list is always on screen; in a panel only while the popup is open
     readonly property bool isOnDesktop: Plasmoid.formFactor === PlasmaCore.Types.Planar
@@ -38,12 +41,12 @@ PlasmoidItem {
 
     // popup header
     readonly property string processSourceText: isShowingSystemProcesses ? i18n("Sys") : i18n("User")
-    readonly property string memorySuffix: isCpu ? "" : "  (" + processMonitor.memoryText + ")"
+    readonly property string memorySuffix: hasMemoryFigures ? "  (" + processMonitor.memoryText + ")" : ""
     readonly property string headerTitle: resourceName + " [" + processSourceText + "]"
     readonly property string headerFigures: usageTextDecimal + " (" + intervalText + ")" + memorySuffix
     readonly property string headerText: headerTitle + " — " + headerFigures
 
-    // tooltip, polling stops while the popup is closed
+    // tooltip
     readonly property string tooltipUsageSuffix: isPercentDisplayed ? ": " + usageTextDecimal : ""
     readonly property string tooltipText: resourceName + tooltipUsageSuffix
 
@@ -57,7 +60,7 @@ PlasmoidItem {
 
     ProcessMonitor {
         id: processMonitor
-        isCpu: root.isCpu
+        mode: root.mode
         isListNeeded: root.isListNeeded
         isPercentDisplayed: root.isPercentDisplayed
         isShowingSystemProcesses: root.isShowingSystemProcesses
