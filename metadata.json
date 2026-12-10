@@ -10,7 +10,7 @@
         "Icon": "@ICON@",
         "Category": "System Information",
         "License": "GPL-3.0-or-later",
-        "Version": "1.0.2",
+        "Version": "1.1.0",
         "Authors": [
             {
                 "Name": "moxwel",
