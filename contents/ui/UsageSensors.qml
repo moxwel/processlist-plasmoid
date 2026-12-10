@@ -1,3 +1,5 @@
+// obtains sensor values for resource usage. implements waiting time and availability check logic
+
 import QtQuick
 
 import org.kde.ksysguard.sensors as Sensors

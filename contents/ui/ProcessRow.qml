@@ -1,3 +1,5 @@
+// one row of the process list in FullRepresentation. displays process icon, details, and stop button
+
 import QtQuick
 import QtQuick.Layouts
 

@@ -1,3 +1,5 @@
+// settings page
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts

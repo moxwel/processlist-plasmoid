@@ -1,3 +1,5 @@
+// implements confirmation and stop verification logic. stops only if the process has not changed since the list was taken
+
 import QtQuick
 
 import org.kde.ksysguard.process as Process

@@ -1,3 +1,5 @@
+// orchestrates UsageSensors, the ProcessTable and ProcessStopper. samples them on timer
+
 import QtQuick
 
 import org.kde.plasma.plasma5support as Plasma5Support

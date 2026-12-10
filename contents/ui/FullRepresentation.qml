@@ -1,3 +1,5 @@
+// reads data from main and ProcessMonitor. displays the full process list popup ui. header, buttons, warnings, rows...
+
 import QtQuick
 import QtQuick.Layouts
 

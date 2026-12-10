@@ -1,3 +1,5 @@
+// reads the processes from libksysguard as a data source table. filter, sort and first model update logic
+
 import QtQuick
 
 import org.kde.coreaddons as KCoreAddons

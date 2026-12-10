@@ -1,3 +1,5 @@
+// builds ProcessMonitor and the compact and full representations. implements logic for popup, display mode and tooltip
+
 import QtQuick
 
 import org.kde.plasma.plasmoid
