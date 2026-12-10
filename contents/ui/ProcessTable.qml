@@ -19,12 +19,13 @@ Item {
     readonly property var    filterAttributes:  isGpuMode ? ["gpu_memory"] : []
     readonly property var    processAttributes: [...new Set(baseAttributes.concat(filterAttributes, [sortAttribute]))]
 
-    readonly property int gpuWarmupMs: 8000
-    property bool isGpuDataReady: false
+    readonly property int updatesToWait:           2
+    readonly property int defaultUpdateIntervalMs: 2000
+    property bool hasWaited: false
 
     signal filled()
 
-    onIsActiveChanged: if (!isActive) isGpuDataReady = false
+    onIsActiveChanged: if (!isActive) hasWaited = false
 
     KCoreAddons.KUser {
         id: currentUser
@@ -43,12 +44,6 @@ Item {
         enabledAttributes: ["iconName"]
     }
 
-    Timer {
-        interval:    processTable.gpuWarmupMs
-        running:     processTable.isActive && processTable.isGpuMode
-        onTriggered: processTable.isGpuDataReady = true
-    }
-
     function isFilled(): bool {
         return processModel.rowCount() > 0;
     }
@@ -62,8 +57,19 @@ Item {
         return columns;
     }
 
+    function hasSortColumn(): bool {
+        return sortAttribute in readColumns();
+    }
+
     function readValue(row, column, role): var {
         return processModel.data(processModel.index(row, column), role);
+    }
+
+    function readWaitMs(): int {
+        const sortColumn       = readColumns()[sortAttribute];
+        const updateIntervalMs = processModel.headerData(sortColumn, Qt.Horizontal, Process.ProcessDataModel.UpdateInterval);
+        const intervalMs       = updateIntervalMs || defaultUpdateIntervalMs;
+        return intervalMs * updatesToWait;
     }
 
     function readIconsByPid(): var {
@@ -114,5 +120,11 @@ Item {
             if (isSamePid) return readValue(row, columns.startTime, Process.ProcessDataModel.Value);
         }
         return null;
+    }
+
+    Timer {
+        running:          processTable.isActive
+        onRunningChanged: if (running) interval = processTable.readWaitMs()
+        onTriggered:      processTable.hasWaited = true
     }
 }

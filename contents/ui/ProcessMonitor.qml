@@ -57,7 +57,7 @@ Item {
             const isWaiting = monitor.processes.length === 0;
             if (isWaiting) monitor.sampleProcesses();
         }
-        onIsGpuDataReadyChanged: monitor.sampleProcesses()
+        onHasWaitedChanged: monitor.sampleProcesses()
     }
 
     ProcessStopper {
@@ -92,13 +92,22 @@ Item {
         memoryText = usageSensors.memoryText;
     }
 
+    function describeEmptyList(): string {
+        if (!processTable.hasWaited) return i18n("Waiting for the first sample...");
+        if (!processTable.isFilled()) return missingDataText;
+        return i18n("No processes to show");
+    }
+
     function sampleProcesses(): void {
-        if (!processTable.isFilled()) return;
-        processes = processTable.readProcesses();
+        const isMissingGpuColumn = isGpuMode && processTable.isFilled() && !processTable.hasSortColumn();
+        if (isMissingGpuColumn) {
+            processes   = [];
+            listMessage = missingDataText;
+            return;
+        }
+        processes          = processTable.isFilled() ? processTable.readProcesses() : [];
         const hasProcesses = processes.length > 0;
-        const isWaitingForGpu = isGpuMode && !processTable.isGpuDataReady;
-        const emptyText = isWaitingForGpu ? i18n("Waiting for the first sample...") : i18n("No processes to show");
-        listMessage = hasProcesses ? "" : emptyText;
+        listMessage        = hasProcesses ? "" : describeEmptyList();
     }
 
     function sample(): void {
