@@ -38,7 +38,7 @@ PlasmaExtras.Representation {
                 onClicked: fullRepresentation.monitor.openSystemMonitor()
             }
             PlasmaComponents.ToolButton {
-                icon.name: "media-playback-pause"
+                icon.name: checked ? "media-playback-start" : "media-playback-pause"
                 checkable: true
                 checked: fullRepresentation.plasmoidItem.isPaused
                 display: PlasmaComponents.AbstractButton.IconOnly
