@@ -27,6 +27,8 @@ KCM.SimpleKCM {
     readonly property int maxProcessCount: 10
     readonly property real hintOpacity: 0.7
 
+    readonly property bool isGpuMode: "@MODE@" === "gpu" || "@MODE@" === "vram"
+
     component IconPicker: RowLayout {
         id: picker
 
@@ -122,10 +124,12 @@ KCM.SimpleKCM {
             id: showSystemProcessesCheckBox
             Kirigami.FormData.label: i18n("Processes:")
             text: i18n("Show system processes")
+            visible: !root.isGpuMode
         }
 
         QQC2.CheckBox {
             id: confirmStopCheckBox
+            Kirigami.FormData.label: root.isGpuMode ? i18n("Processes:") : ""
             text: i18n("Ask before stopping a process")
         }
     }

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-12-10 17:29-0300\n"
+"POT-Creation-Date: 2026-11-20 16:50-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -125,6 +125,14 @@ msgid "RAM"
 msgstr ""
 
 #: contents/ui/main.qml
+msgid "GPU"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "VRAM"
+msgstr ""
+
+#: contents/ui/main.qml
 msgid "Sys"
 msgstr ""
 
@@ -154,6 +162,10 @@ msgstr ""
 
 #: contents/ui/ProcessMonitor.qml
 msgid "No processes to show"
+msgstr ""
+
+#: contents/ui/ProcessMonitor.qml
+msgid "System Monitor reports no GPU"
 msgstr ""
 
 #: contents/ui/ProcessRow.qml

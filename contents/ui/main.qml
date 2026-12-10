@@ -17,9 +17,10 @@ PlasmoidItem {
 
     // widget mode
     readonly property string mode:             "@MODE@"
+    readonly property bool   isGpuMode:        mode === "gpu" || mode === "vram"
     readonly property bool   hasMemoryFigures: processMonitor.hasMemoryFigures
 
-    readonly property var    resourceNames: ({ cpu: i18n("CPU"), ram: i18n("RAM") })
+    readonly property var    resourceNames: ({ cpu: i18n("CPU"), ram: i18n("RAM"), gpu: i18n("GPU"), vram: i18n("VRAM") })
     readonly property string appIcon:       Plasmoid.configuration.icon || "@ICON@"
     readonly property string resourceName:  resourceNames[mode]
 
@@ -32,7 +33,7 @@ PlasmoidItem {
     readonly property bool isIconDisplayed: displayMode === displayIconOnly || displayMode === displayIconAndPercent
     readonly property bool isPercentDisplayed: displayMode !== displayIconOnly
     readonly property bool isNameDisplayed: displayMode === displayNameAndPercent
-    readonly property bool isShowingSystemProcesses: Plasmoid.configuration.showSystemProcesses
+    readonly property bool isShowingSystemProcesses: !isGpuMode && Plasmoid.configuration.showSystemProcesses // gpu and vram lists are always user
 
     // figures as text
     readonly property string usageTextDecimal: processMonitor.usagePercent.toFixed(1) + "%"

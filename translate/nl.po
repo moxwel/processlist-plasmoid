@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-12-10 17:29-0300\n"
+"POT-Creation-Date: 2026-11-20 16:50-0300\n"
 "PO-Revision-Date: 2026-10-28 10:43+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -128,6 +128,14 @@ msgid "RAM"
 msgstr "RAM"
 
 #: contents/ui/main.qml
+msgid "GPU"
+msgstr "GPU"
+
+#: contents/ui/main.qml
+msgid "VRAM"
+msgstr "VRAM"
+
+#: contents/ui/main.qml
 msgid "Sys"
 msgstr "Sys"
 
@@ -159,6 +167,10 @@ msgstr "Het proces kan niet worden afgebroken"
 #: contents/ui/ProcessMonitor.qml
 msgid "No processes to show"
 msgstr "Geen processen om te tonen"
+
+#: contents/ui/ProcessMonitor.qml
+msgid "System Monitor reports no GPU"
+msgstr "Systeemmonitor meldt geen GPU"
 
 #: contents/ui/ProcessRow.qml
 msgid "Stop '%1' (PID: %2)"

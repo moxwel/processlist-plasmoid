@@ -16,19 +16,28 @@ Item {
     required property bool   shouldConfirmStop
     required property int    processCount
     required property int    intervalSec
+    readonly property bool   isGpuMode: mode === "gpu" || mode === "vram"
     readonly property bool   isIdle: !isListNeeded && !isPercentDisplayed
+
+    readonly property int sensorWaitMs: 3000
+    property bool hasWaitedForSensors: false
+    readonly property int gpuWarmupMs: 8000
+    property bool isGpuDataReady: false
 
     readonly property var sensorIdsByMode: ({
         cpu:  { usage: "cpu/all/usage",               used: "",                     total: "" },
         ram:  { usage: "memory/physical/usedPercent", used: "memory/physical/used", total: "memory/physical/total" },
+        gpu:  { usage: "gpu/all/usage",               used: "",                     total: "" },
+        vram: { usage: "gpu/all/usedPercent",         used: "gpu/all/usedVram",     total: "gpu/all/totalVram" },
     })
-    readonly property var sortAttributes: ({ cpu: "usage", ram: "memory" })
+    readonly property var sortAttributes: ({ cpu: "usage", ram: "memory", gpu: "gpu_usage", vram: "gpu_memory" })
     readonly property var sensorIds: sensorIdsByMode[mode]
     readonly property bool hasMemoryFigures: sensorIds.used !== ""
     readonly property string sortAttribute: sortAttributes[mode]
-    readonly property bool isPercentList: mode === "cpu"
+    readonly property bool isPercentList: mode === "cpu" || mode === "gpu"
     readonly property var baseAttributes: ["pid", "name", "command", "username", "startTime"]
-    readonly property var processAttributes: baseAttributes.concat([sortAttribute])
+    readonly property var filterAttributes: isGpuMode ? ["gpu_memory"] : []
+    readonly property var processAttributes: [...new Set(baseAttributes.concat(filterAttributes, [sortAttribute]))]
 
     // latest sample, written by sample()
     property real usagePercent: 0
@@ -42,6 +51,8 @@ Item {
     property var pendingStop: null
     readonly property bool hasPendingStop: pendingStop !== null
     readonly property string stopQuestion: pendingStop ? i18n("Stop '%1' (PID: %2)?", pendingStop.name, pendingStop.pid) : ""
+
+    onIsListNeededChanged: if (!isListNeeded) isGpuDataReady = false
 
     function openSystemMonitor(): void {
         launcher.connectSource("plasma-systemmonitor >/dev/null 2>&1 &");
@@ -103,6 +114,9 @@ Item {
             const isOwn = readValue(row, columns.username, Process.ProcessDataModel.Value) === currentUser.loginName;
             const isShown = isOwn || isShowingSystemProcesses;
             if (!isShown) continue;
+            const isGpuClient = isGpuMode && readValue(row, columns.gpu_memory, Process.ProcessDataModel.Value) > 0;
+            const isSkippedByGpu = isGpuMode && !isGpuClient;
+            if (isSkippedByGpu) continue;
             listed.push(describeProcess(row, columns));
         }
         listed.sort((first, second) => second.sortValue - first.sortValue);
@@ -147,10 +161,19 @@ Item {
         if (!isModelFilled) return;
         processes = readProcesses();
         const hasProcesses = processes.length > 0;
-        listMessage = hasProcesses ? "" : i18n("No processes to show");
+        const isWaitingForGpu = isGpuMode && !isGpuDataReady;
+        const emptyText = isWaitingForGpu ? i18n("Waiting for the first sample...") : i18n("No processes to show");
+        listMessage = hasProcesses ? "" : emptyText;
     }
 
     function sample(): void {
+        const isUsageReady = usageSensor.status === Sensors.Sensor.Ready;
+        const isMissingGpu = isGpuMode && !isUsageReady && hasWaitedForSensors;
+        if (isMissingGpu) {
+            processes = [];
+            listMessage = i18n("System Monitor reports no GPU");
+            return;
+        }
         sampleUsage();
         if (isListNeeded) sampleProcesses();
     }
@@ -163,7 +186,21 @@ Item {
         id: usageSensor
         sensorId: monitor.sensorIds.usage
         enabled: !monitor.isIdle
+        onSensorIdChanged: {
+            monitor.hasWaitedForSensors = false;
+            sensorWait.restart();
+        }
         onStatusChanged: monitor.sample()
+    }
+
+    Timer {
+        id: sensorWait
+        interval: monitor.sensorWaitMs
+        running: true
+        onTriggered: {
+            monitor.hasWaitedForSensors = true;
+            monitor.sample();
+        }
     }
 
     Sensors.Sensor {
@@ -182,6 +219,15 @@ Item {
         id: processModel
         enabled: monitor.isListNeeded
         enabledAttributes: monitor.processAttributes
+    }
+
+    Timer {
+        interval: monitor.gpuWarmupMs
+        running: monitor.isListNeeded && monitor.isGpuMode
+        onTriggered: {
+            monitor.isGpuDataReady = true;
+            monitor.sampleProcesses();
+        }
     }
 
     Process.ProcessController {

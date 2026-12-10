@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-12-10 17:29-0300\n"
+"POT-Creation-Date: 2026-11-20 16:50-0300\n"
 "PO-Revision-Date: 2026-10-19 11:30-0300\n"
 "Last-Translator: moxwel\n"
 "Language-Team: Spanish\n"
@@ -120,6 +120,14 @@ msgid "RAM"
 msgstr "RAM"
 
 #: contents/ui/main.qml
+msgid "GPU"
+msgstr "GPU"
+
+#: contents/ui/main.qml
+msgid "VRAM"
+msgstr "VRAM"
+
+#: contents/ui/main.qml
 msgid "Sys"
 msgstr "Sist"
 
@@ -150,6 +158,10 @@ msgstr "No se pudo detener el proceso"
 #: contents/ui/ProcessMonitor.qml
 msgid "No processes to show"
 msgstr "No hay procesos para mostrar"
+
+#: contents/ui/ProcessMonitor.qml
+msgid "System Monitor reports no GPU"
+msgstr "El Monitor del sistema no informa ninguna GPU"
 
 #: contents/ui/ProcessRow.qml
 msgid "Stop '%1' (PID: %2)"
