@@ -73,7 +73,7 @@ PlasmoidItem {
 
     Plasmoid.icon: appIcon
     toolTipMainText: tooltipText
-    onExpandedChanged: if (!expanded) processMonitor.clearStop()
+    onExpandedChanged: if (!root.expanded) processMonitor.clearStop()
 
     compactRepresentation: CompactRepresentation {
         plasmoidItem: root
