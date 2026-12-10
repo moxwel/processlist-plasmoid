@@ -42,7 +42,7 @@ PlasmoidItem {
     readonly property string intervalText: Plasmoid.configuration.interval + "s"
 
     // popup header
-    readonly property string processSourceText: isShowingSystemProcesses ? i18n("Sys") : i18n("User")
+    readonly property string processSourceText: isShowingSystemProcesses ? "SYS" : "USR"
     readonly property string memorySuffix: hasMemoryFigures ? "  (" + processMonitor.memoryText + ")" : ""
     readonly property string headerTitle: resourceName + " [" + processSourceText + "]"
     readonly property string headerFigures: usageTextDecimal + " (" + intervalText + ")" + memorySuffix

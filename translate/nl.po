@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Process List\n"
 "Report-Msgid-Bugs-To: https://github.com/moxwel/processlist-plasmoid/issues\n"
-"POT-Creation-Date: 2026-12-10 17:05-0300\n"
+"POT-Creation-Date: 2026-12-10 17:30-0300\n"
 "PO-Revision-Date: 2026-10-28 10:43+0100\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: \n"
@@ -134,14 +134,6 @@ msgstr "GPU"
 #: contents/ui/main.qml
 msgid "VRAM"
 msgstr "VRAM"
-
-#: contents/ui/main.qml
-msgid "Sys"
-msgstr "Sys"
-
-#: contents/ui/main.qml
-msgid "User"
-msgstr "Gebruiker"
 
 #: contents/ui/ProcessMonitor.qml
 msgid "Waiting for the first sample..."

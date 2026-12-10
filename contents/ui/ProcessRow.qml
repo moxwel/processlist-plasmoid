@@ -15,6 +15,11 @@ RowLayout {
     readonly property real tooltipWidthUnits: 30
     readonly property int tooltipDelayMs: 250
 
+    readonly property string systemMark:  "*"
+    readonly property string systemTag:   "[SYS]"
+    readonly property string nameText:    modelData.isSystem ? systemMark + " " + modelData.name : modelData.name
+    readonly property string tooltipText: modelData.isSystem ? systemTag + " " + modelData.command : modelData.command
+
     spacing: Kirigami.Units.smallSpacing
 
     HoverHandler { id: rowHover }
@@ -30,7 +35,7 @@ RowLayout {
         spacing: 0
         PlasmaComponents.Label {
             Layout.fillWidth: true
-            text: row.modelData.name
+            text: row.nameText
             elide: Text.ElideRight
         }
         PlasmaComponents.Label {
@@ -61,7 +66,7 @@ RowLayout {
 
     PlasmaComponents.ToolTip {
         id:      commandTip
-        text:    row.modelData.command
+        text:    row.tooltipText
         delay:   row.tooltipDelayMs
         visible: rowHover.hovered && !stopButton.hovered
 

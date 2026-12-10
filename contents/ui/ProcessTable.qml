@@ -84,7 +84,7 @@ Item {
         return iconsByPid;
     }
 
-    function describeProcess(row, columns, iconsByPid): var {
+    function describeProcess(row, columns, iconsByPid, isOwn): var {
         const name       = readValue(row, columns.name, Process.ProcessDataModel.Value);
         const command    = (readValue(row, columns.command, Process.ProcessDataModel.Value) || "").trim();
         const sortValue  = readValue(row, columns[sortAttribute], Process.ProcessDataModel.Value) || 0;
@@ -93,7 +93,8 @@ Item {
         const pid        = readValue(row, columns.pid, Process.ProcessDataModel.Value);
         const startTime  = readValue(row, columns.startTime, Process.ProcessDataModel.Value);
         const iconName   = iconsByPid[pid] || "";
-        return { pid: pid, name: name, command: command || name, iconName: iconName, usageText: usageText, sortValue: sortValue, startTime: startTime };
+        const isSystem   = !isOwn;
+        return { pid: pid, name: name, command: command || name, iconName: iconName, usageText: usageText, sortValue: sortValue, startTime: startTime, isSystem: isSystem };
     }
 
     function readProcesses(): var {
@@ -107,7 +108,7 @@ Item {
             const isGpuClient = isGpuMode && readValue(row, columns.gpu_memory, Process.ProcessDataModel.Value) > 0;
             const isSkippedByGpu = isGpuMode && !isGpuClient;
             if (isSkippedByGpu) continue;
-            listed.push(describeProcess(row, columns, iconsByPid));
+            listed.push(describeProcess(row, columns, iconsByPid, isOwn));
         }
         listed.sort((first, second) => second.sortValue - first.sortValue);
         return listed.slice(0, processCount);
